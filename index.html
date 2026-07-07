@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOXORZ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='2' y='2' width='12' height='12' fill='%239fe870'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23101d19'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="crt"></div>
+  <div id="vignette"></div>
+
+  <!-- HUD -->
+  <div id="scr-hud" class="overlay hidden">
+    <div class="hud-top">
+      <div class="hud-box">
+        <div id="hud-stage" class="amber">STAGE 01</div>
+        <div id="hud-name" class="dim">WAKE UP</div>
+      </div>
+      <div class="hud-box center">
+        <div id="hud-split" class="amber blink" style="visibility:hidden">SPACE : SWAP CUBE</div>
+      </div>
+      <div class="hud-box right">
+        <div><span class="dim">MOVES</span> <span id="hud-moves" class="green">000</span>
+             <span class="dim">PAR</span> <span id="hud-par" class="green">000</span></div>
+        <div><span class="dim">FALLS</span> <span id="hud-falls" class="amber">00</span>
+             <span class="dim">BEST</span> <span id="hud-best" class="amber">---</span></div>
+      </div>
+    </div>
+    <div class="hud-bottom dim">ARROWS / WASD : ROLL &nbsp;·&nbsp; R : RESTART &nbsp;·&nbsp; M : SOUND &nbsp;·&nbsp; ESC : MENU</div>
+  </div>
+
+  <!-- TITLE -->
+  <div id="scr-title" class="overlay screen">
+    <div class="logo">
+      <span>B</span><span>L</span><span>O</span><span>X</span><span>O</span><span>R</span><span>Z</span>
+    </div>
+    <div class="tagline dim">A ROLLING BLOCK PUZZLE · 50 STAGES</div>
+    <div class="menu">
+      <button id="btn-continue" class="mbtn">CONTINUE</button>
+      <button id="btn-new" class="mbtn">NEW GAME</button>
+      <button id="btn-select" class="mbtn">LEVEL SELECT</button>
+      <button id="btn-settings" class="mbtn">SETTINGS</button>
+      <button id="btn-sound" class="mbtn">SOUND: ON</button>
+    </div>
+    <div id="title-score" class="green small"></div>
+    <div class="hint dim blink">PRESS ENTER TO PLAY</div>
+  </div>
+
+  <!-- LEVEL SELECT -->
+  <div id="scr-select" class="overlay screen hidden">
+    <div class="panel-title amber">LEVEL SELECT</div>
+    <div id="sel-score" class="green small"></div>
+    <div id="level-grid"></div>
+    <button id="btn-sel-back" class="mbtn">BACK</button>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="scr-settings" class="overlay screen hidden">
+    <div class="panel-title amber">SETTINGS</div>
+    <div class="set-label green">IMPACT SOUND</div>
+    <div class="set-hint dim">CLICK TO SELECT · PLAYS A PREVIEW</div>
+    <div id="sound-opts" class="opt-grid"></div>
+    <div class="set-label green">BLOCK TEXTURE</div>
+    <div id="tex-opts" class="opt-grid"></div>
+    <button id="btn-set-back" class="mbtn">BACK</button>
+  </div>
+
+  <!-- STAGE INTRO -->
+  <div id="scr-intro" class="overlay screen seethrough hidden">
+    <div id="intro-stage" class="intro-stage amber"></div>
+    <div id="intro-name" class="intro-name"></div>
+  </div>
+
+  <!-- STAGE COMPLETE -->
+  <div id="scr-complete" class="overlay screen seethrough hidden">
+    <div id="done-stage" class="intro-stage green"></div>
+    <div id="done-stats" class="stats"></div>
+    <div id="done-next" class="hint amber blink">PRESS ENTER FOR NEXT STAGE</div>
+  </div>
+
+  <!-- GAME FINISHED -->
+  <div id="scr-finished" class="overlay screen hidden">
+    <div class="panel-title green">ALL 50 STAGES CLEAR</div>
+    <div class="intro-name">YOU ARE A MASTER OF THE BLOCK</div>
+    <div id="fin-score" class="amber"></div>
+    <button id="btn-fin-menu" class="mbtn">MENU</button>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
